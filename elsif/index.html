@@ -16,36 +16,292 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>elsif - コードリーダー</title>
     <style>
-      body {
-          background-color: #fff;
-          color: #333;
-          line-height: 2.3;
-          letter-spacing: 0.12em;
+      /* Border Box */
+      *,
+      *:before,
+      *:after {
+        -moz-box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
       }
-      .wrapper {
-          width: 100%;
-          max-width: 1024px;
-          margin: 0 auto;
+      /* Font Size */
+      html {
+        font-size: 100%;
       }
+      @media (min-width: 48em) {
+        html {
+          font-size: 104%;
+        }
+      }
+      @media (min-width: 64em) {
+        html {
+          font-size: 108%;
+        }
+      }
+      /* Layout */
       .container {
-          padding: 0.5em 1em;
+        width: 100%;
+        margin-top: 3em;
       }
+      .row {
+        width: 90%;
+        margin: 0 auto;
+        max-width: 1024px;
+      }
+      @media (min-width: 48em) {
+        .column {
+          float: left;
+        }
+        .column.full {
+          width: 100%;
+        }
+        .column.two-thirds {
+          width: 66.7%;
+        }
+        .column.half {
+          width: 50%;
+        }
+        .column.third {
+          width: 33.3%;
+        }
+        .column.fourth {
+          width: 25%;
+        }
+        .column.flow-opposite {
+          float: right;
+        }
+      }
+      .clearfix:before,
+      .clearfix:after {
+        content: "";
+        display: table;
+      }
+      .clearfix:after {
+        clear: both;
+      }
+      .clearfix {
+        zoom: 1;
+      }
+      /* Body */
+      body {
+        margin: 0;
+        background-color: #fff;
+        color: #333;
+        font-family: sans-serif;
+        letter-spacing: 0.16em;
+        line-height: 1.6em;
+      }
+      header,
+      footer {
+        padding: 1em 0 2em;
+        text-align: center;
+      }
+      section {
+        padding: 3em 1em 1em;
+        text-align: center;
+      }
+      section h3 {
+        margin-bottom: 0.5em;
+        padding-bottom: 8px;
+        display: inline-block;
+        border-bottom: 3px solid #333;
+      }
+      section h5 {
+        margin-top: 0;
+        font-size: 80%;
+        font-weight: normal;
+      }
+      section ol {
+        max-width: 500px;
+        margin: 0 auto;
+        text-align: left;
+      }
+      section .download img {
+        max-width: 240px;
+      }
+      section .screenshots {
+        max-width: 730px;
+        margin: 0 auto;
+      }
+      section .screenshots img {
+        padding: 5px;
+        max-width: 145px;
+        float: left;
+      }
+      /* Anchor */
       a {
-          color: #333;
+        color: #333;
+        text-decoration: none;
+      }
+      a:hover {
+        color: #555;
+      }
+      a:visited {
+        color: #333;
+      }
+      /* Navigation */
+      .navi {
+        max-width: 54em;
+        margin: 0 auto;
+        padding: 0.5em 0 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+      }
+      ul.topnav {
+        list-style-type: none;
+        overflow: hidden;
+        width: 100%;
+        margin: 0;
+        padding: 1em;
+      }
+      ul.topnav li {
+        display: inline-block;
+        float: left;
+        width: 20%;
+        text-align: center;
+        line-height: 1.4em;
+        font-size: 90%;
+      }
+      ul.topnav li a {
+        display: inline-block;
+      }
+      ul.topnav li a span {
+        display: block;
+        font-size: 70%;
+      }
+      ul.topnav li.icon {
+        display: none;
+      }
+      @media screen and (max-width: 800px) {
+        .navi {
+        }
+        ul.topnav {
+          padding: 0;
+        }
+        ul.topnav li {
+          width: auto;
+          text-align: left;
+          padding: 1em;
+        }
+        ul.topnav li:not(:first-child) {
+          display: none;
+        }
+        ul.topnav li.icon {
+          float: right;
+          display: inline-block;
+          margin-top: 4px;
+          font-size: 110%;
+        }
+      }
+      @media screen and (max-width: 800px) {
+        ul.topnav.responsive {
+          position: relative;
+        }
+        ul.topnav.responsive li.icon {
+          position: absolute;
+          right: 0;
+          top: 0;
+        }
+        ul.topnav.responsive li {
+          float: none;
+          display: block;
+          border-bottom: 1px dashed #ddd;
+        }
+        ul.topnav.responsive li:nth-last-child(2),
+        ul.topnav.responsive li:last-child {
+          border-bottom: none;
+        }
       }
     </style>
+    <link rel="icon" href="favicon.png" type="image/png">
   </head>
   <body>
-    <div class="wrapper">
-      <div class="container">
-        <h1>elsif - コードリーダー</h1>
-        <ul>
-          <li><a href="download.html">ダウンロード</a></li>
-          <li><a href="screenshots.html">スクリーンショット</a></li>
-          <li><a href="privacy.html">プライバシーポリシー</a></li>
-        </ul>
-        <h5>&copy; 2026 IrohaCoding</h5>
+    <div class="container">
+      <div class="row clearfix">
+        <div class="column full">
+          <header>
+            <h1>elsif</h1>
+            <h4>ソースコードリーダー</h4>
+          </header>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <div class="navi">
+            <ul class="topnav">
+              <li><a href="index.html">ホーム<span>HOME</span></li>
+              <li><a href="about.html">アプリについて<span>ABOUT</span></a></li>
+              <li><a href="usage.html">使い方<span>USAGE</span></li>
+              <li><a href="download.html">ダウンロード<span>DOWNLOAD</span></a></li>
+              <li><a href="contact.html">お問い合わせ<span>CONTACT</span></a></li>
+              <li class="icon">
+                <a href="javascript:void(0);" onclick="openFunction()">&#9776;</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <section>
+            <div class="usage">
+              <h3>使い方</h3>
+              <h5>USAGE</h5>
+              <ol>
+                <li>ツールバーにある「＋」ボタンをタップする</li>
+                <li>ファイルやフォルダをインポートする</li>
+                <li>リストでインポートしたファイルをタップする</li>
+                <li>ソースコードが表示される</li>
+                <li>検索機能などを使いコードを確認する</li>
+              </ol>
+              <p>詳しい使い方はこちら(作成中..)</p>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <section>
+            <div class="screenshots">
+              <h3>スクリーンショット</h3>
+              <h5>SCREENSHOTS</h5>
+              <img src="screenshots/20261112_01_v1_0.png" alt="elsifのスクリーンショット画像01" />
+              <img src="screenshots/20261112_02_v1_0.png" alt="elsifのスクリーンショット画像02" />
+              <img src="screenshots/20261112_03_v1_0.png" alt="elsifのスクリーンショット画像03" />
+              <img src="screenshots/20261112_04_v1_0.png" alt="elsifのスクリーンショット画像04" />
+              <img src="screenshots/20261112_05_v1_0.png" alt="elsifのスクリーンショット画像05" />
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <section>
+            <div class="download">
+              <h3>ダウンロード</h3>
+              <h5>DOWNLOAD</h5>
+              <a href="https://play.google.com/store/apps/details?id=com.irohacoding.elsif">
+                <img src="googleplay_badge.png" alt="Google Playでダウンロード" />
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <footer>
+            <p><a href="privacy.html">プライバシーポリシー</a></p>
+            <p><small>Google Play は Google LLC の商標です。</small></p>
+            <h5>&copy; 2026 IrohaCoding</h5>
+          </footer>
+        </div>
       </div>
     </div>
+    <script>
+      const menuBtn = document.querySelector(".topnav");
+      function openFunction() {
+          menuBtn.classList.toggle("responsive");
+      }
+    </script>
   </body>
 </html>
