@@ -1,38 +1,107 @@
 <!DOCTYPE html>
+<!--
+    ___              _              ___             _
+   |_ _| ___  ____  | |__    __ _  / __|  ____   __| |(_) _ __    __ _
+    | | | __//  _ \ |  _ \  / _` || |    /  _ \ / _` || || '_ \  / _` |
+    | | | |  | (_) || | | || (_| || |__ | (_) || (_| || || | | || (_| |
+   |___||_|  \____/ |_| |_| \__,_| \___| \____/ \__,_||_||_| |_| \__, |
+                                                                  |___/
+     This file is assigned to https://www.irohacoding.com
+     Have feedback? We'd love to hear from you. <3" ✉info@irohacoding.com
+     Enjoy Coding!!
+-->
 <html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>nobas - ストレッチタイマー</title>
     <style>
+      * {
+          margin: 0;
+          padding: 0;
+      }
+
       body {
-          background-color: #f4f4f4;
+          background-color: #fff;
           color: #333;
           line-height: 2.3;
           letter-spacing: 0.16em;
           font-family: sans-serif;
       }
+
+      header,
+      section,
+      footer {
+          padding-top: 3em;
+      }
+
       .wrapper {
           width: 100%;
           max-width: 1024px;
           margin: 0 auto;
       }
+
       .container {
-          padding: 0.5em 1em;
+          text-align: center;
       }
+
       a {
-          color: #009acd;
+          color: #333;
+      }
+
+      img {
+          padding: 1em 0 2em;
+          max-width: 200px;
+      }
+
+      .marquee {
+          overflow: hidden;
+          white-space: nowrap;
+          background-color: #333;
+          color: #eee;
+      }
+
+      .marquee_text {
+          display: inline-block;
+          padding-left: 100%;
+          animation: marquee-scroll 30s linear infinite;
+      }
+
+      @keyframes marquee-scroll {
+          0% {
+              transform: translateX(0);
+          }
+          100% {
+              transform: translateX(-100%);
+          }
       }
     </style>
+    <link rel="icon" href="favicon.png" type="image/png">
   </head>
   <body>
+    <div class="marquee">
+      <p class="marquee_text">nobas（ノバス）は、「30秒間のストレッチ」と「5秒間の体勢チェンジ」を繰り返すだけの、シンプルなストレッチ専用タイマーです。
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_(:3」∠)_</p>
+    </div>
     <div class="wrapper">
       <div class="container">
-      <h1>nobas - ストレッチタイマー</h1>
-      <ul>
-        <li><a href="privacy.html">プライバシーポリシー</a></li>
-      </ul>
-      <h5>&copy; 2026 IrohaCoding</h5>
+        <header>
+          <img class="ic_launcher" src="ic_launcher.png" alt="nobasのアイコン">
+          <h1>nobas</h1>
+          <p>ストレッチタイマー</p>
+        </header>
+        <section>
+          <h3>ダウンロード</h3>
+          <a href="https://play.google.com/store/apps/details?id=com.irohacoding.nobas">
+            <img src="googleplay_badge.png" alt="Google Play">
+          </a>
+        </section>
+        <footer>
+          <p><a href="privacy.html">プライバシーポリシー</a></p>
+          <p><small>Google Play は Google LLC の商標です。</small></p>
+          <h5>&copy; 2026 IrohaCoding</h5>
+        </footer>
+      </div>
     </div>
   </body>
 </html>
