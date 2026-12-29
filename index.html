@@ -17,27 +17,88 @@
     <title>IrohaCoding</title>
     <style>
       body {
-          color: #333;
+          color: rgba(0, 0, 0, 0.7);
           line-height: 2.5;
           letter-spacing: 0.16em;
           font-family: sans-serif;
-          animation: rainbow-color 16s infinite alternate ease-in-out;
+          animation: rainbow-color 30s infinite alternate ease-in-out;
       }
+
       .wrapper {
           width: 100%;
           max-width: 800px;
           margin: 0 auto;
       }
+
       .container {
           padding: 0.5em 1em;
       }
-      a {
-          font-weight: bold;
-          color: #333;
-      }
+
       section {
-          padding-bottom: 1em;
+          padding: 0.5em 0 2em;
       }
+
+      section h3 {
+          margin: 1em 0;
+          padding: 0 1em;
+          background-color: rgba(0, 0, 0, 0.05);
+          border-radius: 2px;
+      }
+
+      .clearfix:before,
+      .clearfix:after {
+        content: "";
+        display: table;
+      }
+
+      .clearfix:after {
+        clear: both;
+      }
+
+      .clearfix {
+        zoom: 1;
+      }
+
+      a {
+          text-decoration: none;
+          font-weight: bold;
+          color: rgba(0, 0, 0, 0.7);
+          border-bottom: 6px double rgba(0, 0, 0, 0.6); 
+      }
+
+      ul {
+          margin: 0 0.5em;
+          padding-left: 0;
+          list-style: none;
+      }
+
+      ul.info li {
+          padding: 1em;
+          border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+      }
+
+      ul.info li:last-child {
+          border: none;
+      }
+
+      .app {
+          float: none;
+          padding: 2em 1em;
+      }
+
+      .app img {
+          width: 100%;
+          border-radius: 3px;
+      }
+
+      .app p {
+          text-align: center;
+      }
+
+      footer {
+          text-align: center;
+      }
+
       @keyframes rainbow-color {
           0% {
               background-color: rgba(225, 152, 180, 1.0);
@@ -55,6 +116,17 @@
               background-color: rgba(219, 208, 230, 1.0);
           }
       }
+
+      @media screen and (min-width: 800px) {
+          .app {
+              float: left;
+          }
+
+          .app img {
+              width: 100%;
+              max-width: 350px;
+          }
+      }
     </style>
     <link rel="icon" href="favicon.png" type="image/png">
   </head>
@@ -66,17 +138,22 @@
         </header>
         <section>
           <h3>お知らせ</h3>
-          <ul>
+          <ul class="info">
             <li>2026-12-09 ストレッチタイマー「<a href="nobas/index.html">nobas</a>」を公開しました。</li>
             <li>2026-11-11 ソースコードリーダー「<a href="elsif/index.html">elsif</a>」を公開しました。</li>
           </ul>
         </section>
         <section>
           <h3>アプリ</h3>
-          <ul>
-            <li><a href="elsif/index.html">elsif</a> - ソースコードリーダー</li>
-            <li><a href="nobas/index.html">nobas</a> - ストレッチタイマー</li>
-          </ul>
+          <div class="app">
+            <img src="elsif/prom.png" alt="elsif - ソースコードリーダー">
+            <p><a href="elsif/index.html">elsif</a> - ソースコードリーダー</p>
+          </div>
+          <div class="app">
+            <img src="nobas/prom.png" alt="nobas - ストレッチタイマー">
+            <p><a href="nobas/index.html">nobas</a> - ストレッチタイマー</p>
+          </div>
+          <div class="clearfix"></div>
         </section>
         <section>
           <h3>お問い合わせ</h3>
