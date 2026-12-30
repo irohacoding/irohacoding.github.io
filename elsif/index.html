@@ -16,201 +16,241 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>elsif - コードリーダー</title>
     <style>
-      /* Border Box */
       *,
       *:before,
       *:after {
-        -moz-box-sizing: border-box;
-        -webkit-box-sizing: border-box;
-        box-sizing: border-box;
+          -moz-box-sizing: border-box;
+          -webkit-box-sizing: border-box;
+          box-sizing: border-box;
       }
-      /* Font Size */
+
       html {
-        font-size: 100%;
+          font-size: 100%;
       }
+
       @media (min-width: 48em) {
-        html {
-          font-size: 104%;
-        }
+          html {
+              font-size: 104%;
+          }
       }
+
       @media (min-width: 64em) {
-        html {
-          font-size: 108%;
-        }
+          html {
+              font-size: 108%;
+          }
       }
-      /* Layout */
+
       .container {
-        width: 100%;
-        margin-top: 3em;
-      }
-      .row {
-        width: 90%;
-        margin: 0 auto;
-        max-width: 1024px;
-      }
-      @media (min-width: 48em) {
-        .column {
-          float: left;
-        }
-        .column.full {
           width: 100%;
-        }
-        .column.two-thirds {
-          width: 66.7%;
-        }
-        .column.half {
-          width: 50%;
-        }
-        .column.third {
-          width: 33.3%;
-        }
-        .column.fourth {
-          width: 25%;
-        }
-        .column.flow-opposite {
-          float: right;
-        }
+          margin-top: 3em;
       }
+
+      .row {
+          width: 90%;
+          margin: 0 auto;
+          max-width: 1024px;
+      }
+
+      @media (min-width: 48em) {
+          .column {
+              float: left;
+          }
+          .column.full {
+              width: 100%;
+          }
+          .column.two-thirds {
+              width: 66.7%;
+          }
+          .column.half {
+              width: 50%;
+          }
+          .column.third {
+              width: 33.3%;
+          }
+          .column.fourth {
+              width: 25%;
+          }
+          .column.flow-opposite {
+              float: right;
+          }
+      }
+
       .clearfix:before,
       .clearfix:after {
-        content: "";
-        display: table;
+          content: "";
+          display: table;
       }
+
       .clearfix:after {
-        clear: both;
+          clear: both;
       }
+
       .clearfix {
-        zoom: 1;
+          zoom: 1;
       }
-      /* Body */
+
       body {
-        margin: 0;
-        background-color: #fff;
-        color: #333;
-        font-family: sans-serif;
-        letter-spacing: 0.16em;
-        line-height: 1.6em;
+          margin: 0;
+          background-color: #fff;
+          color: #333;
+          font-family: sans-serif;
+          letter-spacing: 0.16em;
+          line-height: 1.6em;
       }
+
       header,
       footer {
-        padding: 1em 0 2em;
-        text-align: center;
+          padding: 1em 0 2em;
+          text-align: center;
       }
+
       section {
-        padding: 3em 1em 1em;
-        text-align: center;
+          padding: 3em 1em 1em;
+          text-align: center;
       }
+
       section h3 {
-        margin-bottom: 0.5em;
-        padding-bottom: 8px;
-        display: inline-block;
-        border-bottom: 3px solid #333;
-      }
-      section h5 {
-        margin-top: 0;
-        font-size: 80%;
-        font-weight: normal;
-      }
-      section ol {
-        max-width: 500px;
-        margin: 0 auto;
-        text-align: left;
-      }
-      section .download img {
-        max-width: 240px;
-      }
-      section .screenshots {
-        max-width: 730px;
-        margin: 0 auto;
-      }
-      section .screenshots img {
-        padding: 5px;
-        max-width: 145px;
-        float: left;
-      }
-      /* Anchor */
-      a {
-        color: #333;
-        text-decoration: none;
-      }
-      a:hover {
-        color: #555;
-      }
-      a:visited {
-        color: #333;
-      }
-      /* Navigation */
-      .navi {
-        max-width: 54em;
-        margin: 0 auto;
-        padding: 0.5em 0 0;
-        border-top: 1px solid #ddd;
-        border-bottom: 1px solid #ddd;
-      }
-      ul.topnav {
-        list-style-type: none;
-        overflow: hidden;
-        width: 100%;
-        margin: 0;
-        padding: 1em;
-      }
-      ul.topnav li {
-        display: inline-block;
-        float: left;
-        width: 20%;
-        text-align: center;
-        line-height: 1.4em;
-        font-size: 90%;
-      }
-      ul.topnav li a {
-        display: inline-block;
-      }
-      ul.topnav li a span {
-        display: block;
-        font-size: 70%;
-      }
-      ul.topnav li.icon {
-        display: none;
-      }
-      @media screen and (max-width: 800px) {
-        .navi {
-        }
-        ul.topnav {
-          padding: 0;
-        }
-        ul.topnav li {
-          width: auto;
-          text-align: left;
-          padding: 1em;
-        }
-        ul.topnav li:not(:first-child) {
-          display: none;
-        }
-        ul.topnav li.icon {
-          float: right;
+          margin-bottom: 0.5em;
+          padding-bottom: 8px;
           display: inline-block;
-          margin-top: 4px;
-          font-size: 110%;
-        }
+          border-bottom: 3px solid #333;
       }
-      @media screen and (max-width: 800px) {
-        ul.topnav.responsive {
-          position: relative;
-        }
-        ul.topnav.responsive li.icon {
-          position: absolute;
-          right: 0;
-          top: 0;
-        }
-        ul.topnav.responsive li {
-          float: none;
+
+      section h5 {
+          margin-top: 0;
+          font-size: 80%;
+          font-weight: normal;
+      }
+
+      section ol {
+          max-width: 500px;
+          margin: 0 auto;
+          text-align: left;
+      }
+
+      section ul {
+          max-width: 550px;
+          margin: 0 auto;
+          text-align: left;
+          list-style: none;
+      }
+
+      section .download img {
+          max-width: 240px;
+      }
+
+      section .screenshots .images-wrap {
+          overflow-x: auto;
+          max-width: 100%;
+      }
+
+      section .screenshots .images {
+          min-width: 980px;
+      }
+
+      section .screenshots img {
+          padding: 5px;
+          width: 190px;
+          border-radius: 10px;
+      }
+
+      a {
+          color: #333;
+          text-decoration: none;
+      }
+
+      a:hover {
+          color: #555;
+      }
+
+      a:visited {
+          color: #333;
+      }
+
+      .navi {
+          max-width: 54em;
+          margin: 0 auto;
+          padding: 0.5em 0 0;
+          border-top: 1px solid #ddd;
+          border-bottom: 1px solid #ddd;
+      }
+
+      ul.topnav {
+          list-style-type: none;
+          overflow: hidden;
+          width: 100%;
+          margin: 0;
+          padding: 1em;
+      }
+
+      ul.topnav li {
+          display: inline-block;
+          float: left;
+          width: 20%;
+          text-align: center;
+          line-height: 1.4em;
+          font-size: 90%;
+      }
+
+      ul.topnav li a {
+          display: inline-block;
+      }
+
+      ul.topnav li a span {
           display: block;
-          border-bottom: 1px dashed #ddd;
-        }
-        ul.topnav.responsive li:nth-last-child(2),
-        ul.topnav.responsive li:last-child {
-          border-bottom: none;
-        }
+          font-size: 70%;
+      }
+
+      ul.topnav li.icon {
+          display: none;
+      }
+
+      @media screen and (max-width: 800px) {
+
+          ul.topnav {
+              padding: 0;
+          }
+
+          ul.topnav li {
+              width: auto;
+              text-align: left;
+              padding: 1em;
+          }
+
+          ul.topnav li:not(:first-child) {
+              display: none;
+          }
+
+          ul.topnav li.icon {
+              float: right;
+              display: inline-block;
+              margin-top: 4px;
+              font-size: 110%;
+          }
+      }
+
+      @media screen and (max-width: 800px) {
+
+          ul.topnav.responsive {
+              position: relative;
+          }
+
+          ul.topnav.responsive li.icon {
+              position: absolute;
+              right: 0;
+              top: 0;
+          }
+
+          ul.topnav.responsive li {
+              float: none;
+              display: block;
+              border-bottom: 1px dashed #ddd;
+          }
+
+          ul.topnav.responsive li:nth-last-child(2),
+          ul.topnav.responsive li:last-child {
+              border-bottom: none;
+          }
       }
     </style>
     <link rel="icon" href="favicon.png" type="image/png">
@@ -245,6 +285,19 @@
         <div class="column full">
           <section>
             <div class="usage">
+              <h3>お知らせ</h3>
+              <h5>INFORMATION</h5>
+              <ul>
+                <li>2026年11月11日 <a href="https://play.google.com/store/apps/details?id=com.irohacoding.elsif"><b>elsif 1.0</b></a> をリリースしました。</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="row clearfix">
+        <div class="column full">
+          <section>
+            <div class="usage">
               <h3>使い方</h3>
               <h5>USAGE</h5>
               <ol>
@@ -265,11 +318,15 @@
             <div class="screenshots">
               <h3>スクリーンショット</h3>
               <h5>SCREENSHOTS</h5>
-              <img src="screenshots/20261112_01_v1_0.png" alt="elsifのスクリーンショット画像01" />
-              <img src="screenshots/20261112_02_v1_0.png" alt="elsifのスクリーンショット画像02" />
-              <img src="screenshots/20261112_03_v1_0.png" alt="elsifのスクリーンショット画像03" />
-              <img src="screenshots/20261112_04_v1_0.png" alt="elsifのスクリーンショット画像04" />
-              <img src="screenshots/20261112_05_v1_0.png" alt="elsifのスクリーンショット画像05" />
+              <div class="images-wrap">
+                <div class="images">
+                  <img src="screenshots/20261112_01_v1_0.png" alt="elsifのスクリーンショット画像01" />
+                  <img src="screenshots/20261112_02_v1_0.png" alt="elsifのスクリーンショット画像02" />
+                  <img src="screenshots/20261112_03_v1_0.png" alt="elsifのスクリーンショット画像03" />
+                  <img src="screenshots/20261112_04_v1_0.png" alt="elsifのスクリーンショット画像04" />
+                  <img src="screenshots/20261112_05_v1_0.png" alt="elsifのスクリーンショット画像05" />
+                </div>
+              </div>
             </div>
           </section>
         </div>
